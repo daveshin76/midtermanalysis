@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>26년 1학기 가온중 2 영어 분석 리포트</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4a90e2;
+            --accent-red: #ff4757;
+            --accent-yellow: #ffbc00;
+            --dark: #2f3542;
+            --gray: #f1f2f6;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Pretendard', sans-serif;
+            background-color: #f8fafe;
+            color: var(--dark);
+            margin: 0;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        /* 헤더 섹션 */
+        .header {
+            background: linear-gradient(135deg, #1e3799 0%, #4a90e2 100%);
+            padding: 60px 40px;
+            color: white;
+            text-align: center;
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .header h1 {
+            font-size: 36px;
+            font-weight: 800;
+            margin: 0;
+            letter-spacing: -1px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        /* 핵심 요약 그리드 */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 40px;
+            background: var(--white);
+            margin-top: -30px;
+            border-radius: 30px 30px 0 0;
+        }
+
+        .stat-card {
+            background: var(--gray);
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover { transform: translateY(-5px); }
+        .stat-card span { font-size: 13px; color: #747d8c; display: block; margin-bottom: 5px; }
+        .stat-card strong { font-size: 18px; color: var(--dark); font-weight: 800; }
+
+        /* 본문 스타일링 */
+        .content { padding: 20px 50px 60px; }
+        
+        h2 {
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            margin-top: 60px;
+            margin-bottom: 30px;
+            color: #1e3799;
+        }
+
+        h2::before {
+            content: '';
+            width: 6px;
+            height: 24px;
+            background: var(--primary);
+            margin-right: 12px;
+            border-radius: 10px;
+        }
+
+        /* 심층 분석 섹션 간격 조정 */
+        .grammar-analysis-item {
+            margin-bottom: 45px; /* 항목 간 간격 대폭 확대 */
+        }
+
+        .grammar-analysis-item p {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #2f3542;
+        }
+
+        .grammar-analysis-item ul {
+            padding-left: 5px;
+            list-style: none;
+        }
+
+        .grammar-analysis-item li {
+            margin-bottom: 20px; /* 불렛 포인트 간 간격 확대 */
+            line-height: 1.85;   /* 문장 내 줄간격 확대 */
+            font-size: 16px;
+            color: #57606f;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .grammar-analysis-item li::before {
+            content: '•';
+            position: absolute;
+            left: 5px;
+            color: #ced6e0;
+        }
+
+        /* 고난도 & 함정 강조 태그 */
+        .tag-red {
+            color: var(--accent-red);
+            font-weight: 800;
+            border: 1.5px solid var(--accent-red);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        .tag-yellow {
+            background-color: var(--accent-yellow);
+            color: #000;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        /* 테이블 디자인 */
+        .table-wrapper {
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #eee;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f8f9fa;
+            padding: 15px;
+            font-size: 14px;
+            color: #747d8c;
+            border-bottom: 2px solid #eee;
+        }
+
+        td {
+            padding: 18px;
+            border-bottom: 1px solid #f1f2f6;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* 미래 전략 박스 */
+        .strategy {
+            background: #f0f7ff;
+            border-radius: 25px;
+            padding: 35px;
+            margin-top: 60px;
+            position: relative;
+        }
+
+        .strategy h3 {
+            margin-top: 0;
+            color: #0c2461;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .strategy li {
+            margin-bottom: 18px;
+            padding-left: 25px;
+            position: relative;
+            line-height: 1.7;
+        }
+
+        .strategy li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #a4b0be;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .stat-grid { grid-template-columns: repeat(2, 1fr); }
+            .content { padding: 20px; }
+            .header h1 { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="header-badge">심층 분석 리포트</div>
+        <h1>26년 가온중 2학년 중간고사 분석</h1>
+        <p>전략적 어법 분석 및 기말고사 고득점 가이드</p>
+    </div>
+
+    <div class="stat-grid">
+        <div class="stat-card">
+            <span>시험 난이도</span>
+            <strong style="color:var(--accent-red)">최상(상)</strong>
+        </div>
+        <div class="stat-card">
+            <span>총 문항</span>
+            <strong>28문항</strong>
+        </div>
+        <div class="stat-card">
+            <span>객관식/서술형</span>
+            <strong>25 / 3</strong>
+        </div>
+        <div class="stat-card">
+            <span>어법 비중</span>
+            <strong>28%</strong>
+        </div>
+    </div>
+
+    <div class="content">
+        <p style="font-size: 18px; text-align: center; color: #57606f; margin-bottom: 50px; line-height: 1.8;">
+            "단순 암기로는 풀 수 없는 <b style="color:var(--dark)">논리적 변별력</b>이 매우 높은 시험이었습니다.<br> 
+            정답의 이유만큼 오답의 근거를 찾아내는 훈련이 핵심입니다."
+        </p>
+
+        <h2>주요 어법 심층 분석</h2>
+        
+        <div class="grammar-analysis-item">
+            <p>1. 5형식 동사 (사역/일반)</p>
+            <ul>
+                <li><span class="tag-yellow">함정</span> 목적격 보어 자리에 반드시 <b>형용사</b>가 와야 함에도 불구하고, 한국어 해석("~하게")에 속아 부사를 고르도록 유도하는 전형적인 오답 함정이 다수 배치되었습니다.</li>
+                <li><span class="tag-red">고난도</span> 서술형 1번과 같이 <b>동명사 주어의 단수 일치(makes)</b>와 목적격 보어의 형용사 형태를 동시에 판단해야 하는 복합 개념 문제가 출제되었습니다.</li>
+            </ul>
+        </div>
+
+        <div class="grammar-analysis-item">
+            <p>2. To부정사 (형용사적 용법)</p>
+            <ul>
+                <li><span class="tag-yellow">주의</span> <code>anything to eat</code>와 같은 대명사 수식 어순 뿐만 아니라, <code>to go time</code> 처럼 학생들이 평소 접하기 힘든 비전형적인 표현들을 섞어 혼란을 유도했습니다.</li>
+                <li><span class="tag-red">킬러</span> 제시된 여러 문장 중 어법상 옳은 것의 개수를 정확히 찾아내야 하는 유형이 출제되어, 하나라도 개념이 흔들리면 감점으로 이어지는 높은 정확도를 요구했습니다.</li>
+            </ul>
+        </div>
+
+        <div class="grammar-analysis-item" style="margin-bottom: 20px;">
+            <p>3. 간접의문문</p>
+            <ul>
+                <li><span class="tag-yellow">원칙</span> 기본 어순인 [의문사 + 주어 + 동사]의 기계적 암기를 넘어, 의문사가 문장의 주어 역할을 할 때의 특수한 어순 변화를 정확히 숙지하고 있어야 풀 수 있었습니다.</li>
+                <li><span class="tag-red">고난도</span> 주절과 종속절 사이의 <b>시제 일치</b>와 의문사 주어 중복 여부를 가려내는 안목이 점수를 결정짓는 핵심 포인트였습니다.</li>
+            </ul>
+        </div>
+
+        <h2>문항별 핵심 유형 분석</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th width="15%">번호</th>
+                        <th>출제 유형 및 난이도 포인트</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>12번</td>
+                        <td><span class="tag-red">고난도</span> 본문 감정 표현을 <code>frustrated</code> 등의 유의어로 변형(Paraphrasing)하여 문맥적 이해도 측정</td>
+                    </tr>
+                    <tr>
+                        <td>16번</td>
+                        <td><span class="tag-red">고난도</span> 어법(수 일치) + 혼동 어휘 + 맥락 이해력을 한 문항에서 모두 묻는 통합형 문제</td>
+                    </tr>
+                    <tr>
+                        <td>서술형 1</td>
+                        <td><span class="tag-yellow">함정</span> 주어의 동명사화(Play→Playing) 및 그에 따른 3인칭 단수 동사 일치 변형 필수</td>
+                    </tr>
+                    <tr>
+                        <td>서술형 3</td>
+                        <td><span class="tag-red">최상</span> 주어진 단어 힌트가 전무한 상태에서 100% 본인의 어휘력과 어법 지식으로 문장을 완성해야 함</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="strategy">
+            <h3>🎯 차기 기말고사 완벽 대비</h3>
+            <ul style="padding: 0; list-style: none;">
+                <li><strong>수동태 & 관계대명사 집중:</strong> 우리말 구조와 달라 학생들이 가장 어려워하는 파트입니다. 원리 중심의 심화 학습이 필수적입니다.</li>
+                <li><strong>선행사-관계절 수 일치:</strong> 중간고사 서술형에서 강조된 '수 일치' 개념은 관계대명사 파트에서도 가장 빈번한 오답 포인트입니다.</li>
+                <li><strong>어휘의 다각화:</strong> 본문 텍스트의 표면적 암기를 넘어, 핵심 키워드를 다른 표현으로 바꾸어 낼 때 대응할 수 있는 추론 능력을 길러야 합니다.</li>
+            </ul>
+            <p style="margin-top: 30px; font-size: 13px; color: #747d8c; text-align: right;">
+                참조 파일: 26년 1학기 가온중학교 2학년 중간고사 분석.pdf
+            </p>
+        </div>
+    </div>
+    
+    <div class="footer">
+        © 2026 Phillips Leaders Academy. All rights reserved.
+    </div>
+</div>
+
+</body>
+</html>
